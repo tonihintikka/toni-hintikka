@@ -1,7 +1,21 @@
 # Toni Hintikka — personal site
 
 Astro [Starlight](https://starlight.astro.build/) site for Toni Hintikka’s personal brand.
-Static build, hosted on **Cloudflare Workers** (Static Assets) — Cloudflare’s recommended path for new sites.
+Static build, hosted on **Cloudflare Workers** (Static Assets).
+
+## Pages
+
+Finnish content lives in `src/content/docs/`. The public site is three pages, listed in the sidebar in `astro.config.mjs`:
+
+| Page | URL | Source |
+| --- | --- | --- |
+| Etusivu | `/` | `src/content/docs/index.mdx` |
+| Lähestymistapa | `/lahestymistapa/` | `src/content/docs/lahestymistapa.md` |
+| Yhteystiedot | `/yhteystiedot/` | `src/content/docs/yhteystiedot.md` |
+
+Theme overrides are in `src/styles/custom.css`.
+
+Not a mirror of Ai Lab docs — original brand pages only.
 
 ## Local
 
@@ -16,32 +30,35 @@ npm run dev
 npm run build
 ```
 
-Output: `dist/`.
+Output: `dist/`. Wrangler publishes that directory as static assets (`wrangler.jsonc` → `assets.directory`).
 
-## Deploy (Cloudflare Workers)
+## Deploy (Cloudflare Workers Builds)
 
-1. Create a free Cloudflare account: https://dash.cloudflare.com/sign-up
-2. Authenticate Wrangler once: `npx wrangler login`
-3. Deploy:
+Connect this GitHub repository to the Worker in the [Cloudflare dashboard](https://dash.cloudflare.com/): **Workers & Pages** → the Worker → **Settings** → **Builds** → **Connect**.
+
+Use these commands:
+
+- Build command: `npm run build`
+- Deploy command: `wrangler deploy`
+
+A push to the production branch runs the build command, then the deploy command. With preview builds enabled, a push to any other branch runs a preview build, and a pull request gets a preview URL. GitHub pull requests receive a comment with that URL when the Git integration is connected.
+
+The Worker name in the dashboard must match `name` in `wrangler.jsonc` (`www`). Workers Builds stores the Git connection and these commands. This repository does not contain an account ID or API token.
+
+From a machine that is already logged in with Wrangler (`npx wrangler login`):
 
 ```bash
-npm run deploy
+npm run build
+wrangler deploy
 ```
 
-Live URL after subdomain `tonihintikka` is registered:
-
-**https://www.tonihintikka.workers.dev**
-
-Optional: connect the GitHub repo to **Workers Builds** in the Cloudflare dashboard for push-to-deploy (build command `npm run build`, deploy with Wrangler / Workers assets).
+Live site: **https://www.tonihintikka.workers.dev**
 
 ## Stack
 
 - Astro + Starlight
-- Finnish content under `src/content/docs/`
-- Theme overrides in `src/styles/custom.css`
-
-Not a mirror of Ai Lab docs — original brand pages only.
+- Cloudflare Workers Static Assets
 
 ## For Omarchy agents
 
-Full publish recipe, subdomain API register, and Starlight gotchas live in the vault skill **`cloudflare-workers-site`** and wiki pages **cloudflare-workers-static-site** / **toni-hintikka-site**. Do not invent a parallel Pages workflow for this repo.
+Full publish recipe and Starlight gotchas live in the vault skill **`cloudflare-workers-site`** and wiki pages **cloudflare-workers-static-site** / **toni-hintikka-site**. Do not invent a parallel Pages workflow for this repo.
