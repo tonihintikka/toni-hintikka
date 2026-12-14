@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+// https://astro.build/config
 export default defineConfig([
 	site: 'https://www.tonihintikka.workers.dev'
 	prefetch: true
@@ -13,7 +14,7 @@ export default defineConfig([
 			locales: { root: { label: 'Suomi', lang: 'fi' } }
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/tonihintikka' }]
 			components: { Footer: './src/components/Footer.astro' }
-			customCss: ['./src/styles/custom.css']
+			customCss: ['src/styles/custom.css']
 			sidebar: [
 				{
 					label: 'Sivusto'
